@@ -1,5 +1,12 @@
-package entities;
+package operational;
 
+import entities.And;
+import entities.BiImplication;
+import entities.Implication;
+import entities.LogicOperation;
+import entities.LogicVariable;
+import entities.Or;
+import entities.Xor;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.ArrayDeque;
@@ -18,7 +25,7 @@ public class LogicExpression {
     //funcao que pega um simbolo e retorna uma operação
     public static LogicOperation evaluateSymbol(String symbol){
         for(LogicOperation op : operators){
-            if(symbol.equals(op.symbol)) return op;
+            if(symbol.equals(op.getSymbol())) return op;
         }
         
         return null;
@@ -28,7 +35,8 @@ public class LogicExpression {
     //Ele recebe a expressao como uma string, nela as variaveis nao sao representadas
     //pelo nome (symbol), e sim pelo id em formato de string.
     //essa funcao assume que expressao que ira ser passada a ela esta corretamente informada
-    public static boolean evaluateExpression(String expression, ArrayList<LogicVariable> variables) {
+    public static boolean evaluateExpression(String expression, ArrayList<LogicVariable> var) {
+        ArrayList<LogicVariable> variables = new ArrayList<>(var);
         expression = simplifyParentheses(expression, variables);
         
         Deque<Boolean> values = new ArrayDeque<>();
