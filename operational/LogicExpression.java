@@ -34,7 +34,7 @@ public class LogicExpression {
     //funcao que pega uma expressao logica e retorna o valor logico dela
     //Ele recebe a expressao como uma string, nela as variaveis nao sao representadas
     //pelo nome (symbol), e sim pelo id em formato de string.
-    //essa funcao assume que expressao que ira ser passada a ela esta corretamente informada
+    //essa função assume que expressão que irá ser passada a ela está corretamente informada
     public static boolean evaluateExpression(String expression, ArrayList<LogicVariable> var) {
         ArrayList<LogicVariable> variables = new ArrayList<>(var);
         expression = simplifyParentheses(expression, variables);

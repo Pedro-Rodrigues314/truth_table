@@ -3,7 +3,7 @@ package entities;
 public class And extends LogicOperation {
 
     public And() {
-        symbol = "∧";
+        symbol = "Λ";
     }
 
     @Override
